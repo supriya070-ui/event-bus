@@ -1,0 +1,20 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+
+schema:
+  registry:
+    url: "" # set to your registry endpoint if available
+
+app:
+  topic: events
+  dlq-topic: events-dlq
+
+agentic:
+  app-id: "11fc0df2-891c-4b66-9364-46ae4ac6e8b6"
+  a2a-url: "http://agenticapps-strands-agent-service:8000/agents/f975beca-e036-40b6-b4cb-0a728ea13347"
+  agent-name: "log-analysis-network_4105e4"
+  timeout-ms: 30000
+
+server:
+  port: 8080
