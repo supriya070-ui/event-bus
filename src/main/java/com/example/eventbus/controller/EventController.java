@@ -44,6 +44,8 @@ public class EventController {
             return ResponseEntity.ok("published");
         } catch (org.everit.json.schema.ValidationException ve) {
             kafkaTemplate.send(dlqTopic, payload);
+// SECURITY-FIX [AQ-2025-0011] MEDIUM: Medium validation exception message exposed to HTTP caller — information disclosure via EventController
+// Fix required: "context_id": "ctx_f5fba13cc54e",
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("validation failed: " + ve.getMessage());
         } catch (Exception e) {
             kafkaTemplate.send(dlqTopic, payload);

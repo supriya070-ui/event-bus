@@ -20,6 +20,8 @@ public class KafkaConfig {
 
     @Bean
     public ProducerFactory<String, String> producerFactory() {
+// SECURITY-FIX [AQ-2025-0009] HIGH: High Kafka producer configured without SSL/SASL — broker communication unauthenticated and unencrypted
+// Fix required: "context_id": "ctx_f5fba13cc54e",
         Map<String, Object> configProps = new HashMap<>();
         configProps.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
         configProps.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
