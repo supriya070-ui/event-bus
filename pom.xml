@@ -43,7 +43,49 @@
       <artifactId>spring-boot-starter-test</artifactId>
       <scope>test</scope>
     </dependency>
-  </dependencies>
+  
+    <!-- SECURITY-FIX [AQ-2025-0001] CRITICAL CVE-2023-5072
+         Package  : org.json:json
+         Upgrade to: 20231013
+         Guidance : "context_id": "ctx_f5fba13cc54e",
+         Action   : Add or update <dependency> for org.json:json to 20231013
+    -->
+
+    <!-- SECURITY-FIX [AQ-2025-0002] CRITICAL CVE-2023-5072
+         Package  : org.everit.json:org.everit.json.schema
+         Upgrade to: latest secure version (check CVE advisory)
+         Guidance : "context_id": "ctx_f5fba13cc54e",
+         Action   : Add or update <dependency> for org.everit.json:org.everit.json.schema to latest secure version (check CVE advisory)
+    -->
+
+    <!-- SECURITY-FIX [AQ-2025-0003] CRITICAL 
+         Package  : org.springframework.boot:spring-boot-starter-parent
+         Upgrade to: 3.4.3
+         Guidance : "context_id": "ctx_f5fba13cc54e",
+         Action   : Add or update <dependency> for org.springframework.boot:spring-boot-starter-parent to 3.4.3
+    -->
+
+    <!-- SECURITY-FIX [AQ-2025-0004] HIGH CVE-2024-22243
+         Package  : org.springframework:spring-webmvc
+         Upgrade to: 6.0.19
+         Guidance : "context_id": "ctx_f5fba13cc54e",
+         Action   : Add or update <dependency> for org.springframework:spring-webmvc to 6.0.19
+    -->
+
+    <!-- SECURITY-FIX [AQ-2025-0005] HIGH CVE-2023-34055
+         Package  : org.springframework.boot:spring-boot-actuator
+         Upgrade to: 3.2.0
+         Guidance : "context_id": "ctx_f5fba13cc54e",
+         Action   : Add or update <dependency> for org.springframework.boot:spring-boot-actuator to 3.2.0
+    -->
+
+    <!-- SECURITY-FIX [AQ-2025-0014] LOW 
+         Package  : org.everit.json:org.everit.json.schema
+         Upgrade to: latest secure version (check CVE advisory)
+         Guidance : "context_id": "ctx_f5fba13cc54e",
+         Action   : Add or update <dependency> for org.everit.json:org.everit.json.schema to latest secure version (check CVE advisory)
+    -->
+</dependencies>
   <build>
     <plugins>
       <plugin>
