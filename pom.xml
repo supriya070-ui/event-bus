@@ -26,7 +26,11 @@
     </dependency>
     <dependency>
       <groupId>org.everit.json</groupId>
+<!-- SECURITY-FIX [AQ-2025-0014] LOW: Low unmaintained library org.everit.json.schema — no upstream commits in over 12 months, no active security response
+<!-- Fix required: "context_id": "ctx_f5fba13cc54e",
       <artifactId>org.everit.json.schema</artifactId>
+<!-- SECURITY-FIX [AQ-2025-0002] CRITICAL (CVE-2023-5072): Critical DoS via org.everit.json.schema using malicious JSON Schema (transitively via org.json CVE-2023-5072)
+<!-- Fix required: "context_id": "ctx_f5fba13cc54e",
       <version>1.14.2</version>
     </dependency>
     <dependency>

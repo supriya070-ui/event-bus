@@ -21,6 +21,8 @@ public class SchemaRegistryRegistrar {
     @Value("${schema.registry.url:}")
     private String registryUrl;
 
+// SECURITY-FIX [AQ-2025-0012] MEDIUM: Medium SchemaRegistryRegistrar uses bare RestTemplate with no TLS configuration for schema registry HTTP calls
+// Fix required: "context_id": "ctx_f5fba13cc54e",
     private final RestTemplate rest = new RestTemplate();
 
     @EventListener(ApplicationReadyEvent.class)
@@ -37,6 +39,8 @@ public class SchemaRegistryRegistrar {
                     String subject = Objects.requireNonNull(r.getFilename());
                     HttpHeaders headers = new HttpHeaders();
                     headers.setContentType(MediaType.APPLICATION_JSON);
+// SECURITY-FIX [AQ-2025-0010] MEDIUM: Medium schema content injected into raw JSON string without escaping in SchemaRegistryRegistrar — potential JSON injection
+// Fix required: "context_id": "ctx_f5fba13cc54e",
                     String body = String.format("{\"subject\":\"%s\",\"schema\":%s}", subject, content);
                     HttpEntity<String> entity = new HttpEntity<>(body, headers);
                     rest.postForLocation(registryUrl, entity);

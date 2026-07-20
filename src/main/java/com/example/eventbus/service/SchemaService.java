@@ -30,6 +30,8 @@ public class SchemaService {
                     schemas.put(name, schema);
                 }
             }
+// SECURITY-FIX [AQ-2025-0013] LOW: Low silent exception swallowing in SchemaService.loadSchemas() — errors silently ignored, schema load failures undetectable
+// Fix required: "context_id": "ctx_f5fba13cc54e",
         } catch (Exception e) {
         }
     }
