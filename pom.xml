@@ -9,10 +9,14 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.1.6</version>
+    <version>3.4.3</version>
     <relativePath/>
   </parent>
   <properties>
+    <spring-boot.version>3.2.0</spring-boot.version>
+
+    <spring-framework.version>6.0.19</spring-framework.version>
+
     <java.version>17</java.version>
   </properties>
   <dependencies>
@@ -32,7 +36,7 @@
     <dependency>
       <groupId>org.json</groupId>
       <artifactId>json</artifactId>
-      <version>20230227</version>
+      <version>20231013</version>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -43,7 +47,31 @@
       <artifactId>spring-boot-starter-test</artifactId>
       <scope>test</scope>
     </dependency>
-  </dependencies>
+  
+        <!-- SECURITY-FIX [AQ-2025-0002] CRITICAL CVE-2023-5072
+             Package  : org.everit.json:org.everit.json.schema
+             Upgrade to: latest secure version (check CVE advisory)
+             Guidance : "context_id": "ctx_f5fba13cc54e",
+             Action   : Add or update <dependency> for org.everit.json:org.everit.json.schema to latest secure version (check CVE advisory)
+        -->
+        <dependency>
+            <groupId>org.everit.json</groupId>
+            <artifactId>org.everit.json.schema</artifactId>
+            <version>LATEST</version>
+        </dependency>
+
+        <!-- SECURITY-FIX [AQ-2025-0014] LOW 
+             Package  : org.everit.json:org.everit.json.schema
+             Upgrade to: latest secure version (check CVE advisory)
+             Guidance : "context_id": "ctx_f5fba13cc54e",
+             Action   : Add or update <dependency> for org.everit.json:org.everit.json.schema to latest secure version (check CVE advisory)
+        -->
+        <dependency>
+            <groupId>org.everit.json</groupId>
+            <artifactId>org.everit.json.schema</artifactId>
+            <version>LATEST</version>
+        </dependency>
+</dependencies>
   <build>
     <plugins>
       <plugin>
